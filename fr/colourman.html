@@ -179,16 +179,18 @@
 <h1>Gestion des couleurs<a class="headerlink" href="#gestion-des-couleurs" title="Lien vers cette rubrique">#</a></h1>
 <img width="2000" height="1500" loading="lazy" decoding="async" alt="Gestion des couleurs" src="../_images/AGX_F2sRGB.jpg.webp" />
 <p>Dans Blender, la gestion des couleurs s’effectue en espace colorimétrique linéaire, avec la transformation d’affichage réglée sur AGX (ou Filmic avant 4.0). Bien que ces transformations d’affichage couvrent une large plage dynamique, elles font apparaître les couleurs choisies comme « délavées » ou peu contrastées lorsqu’aucun post-traitement n’est appliqué.</p>
-<img width="669" height="839" loading="lazy" decoding="async" alt="Gestion des couleurs" src="../_images/ColourManagement.jpg.webp" />
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>Ce flux de travail suppose que vous effectuerez un post-traitement pour étalonner les couleurs vers un résultat plus fidèle. Comme peu d’utilisateurs (en particulier les nouveaux) procèdent ainsi, KRK (à partir de KRK211) est réglé sur Filmic avec Medium High Contrast, puis, en post-traitement (dans le compositeur), subit une conversion de Filmic vers sRGB afin de produire un résultat plus conforme aux attentes.</p>
-<img width="2000" height="804" loading="lazy" decoding="async" alt="Gestion des couleurs" src="../_images/Compositor_Filmic2sRGB.jpg.webp" />
+<p>À partir de KRK213, qui passe à Blender 4.2, KRK utilise Khronos PBR Neutral comme transformation d’affichage, avec le Look réglé sur None. Cette transformation, ajoutée dans Blender 4.2 pour les rendus de produits, garde les couleurs de base proches des valeurs choisies et ne compresse que les hautes lumières très vives : vos couleurs apparaissent donc comme prévu, sans étape de conversion supplémentaire.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>Les vues 3D sont configurées de sorte que ce que vous voyez passe par le processus du compositeur. Si vous créez une nouvelle vue 3D, pensez à activer la composition sur « Always » pour que les couleurs soient correctement reproduites.</p>
+<p>Le compositeur ne convertit donc plus les couleurs. Il transmet le rendu tel quel et ne contient plus que les nœuds de débruitage facultatifs, que vous pouvez réactiver avec la touche M.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Les fichiers plus anciens, comme KRK211, utilisent Filmic avec Medium High Contrast et convertissent Filmic vers sRGB dans le compositeur. Dans ces fichiers, réglez le compositeur de chaque vue 3D sur « Always » pour que les couleurs soient correctement reproduites.</p>
 <img width="574" height="491" loading="lazy" decoding="async" alt="Gestion des couleurs" src="../_images/ViewportComp.jpg.webp" />
 <div class="line-block">
 <div class="line"><br /></div>
@@ -239,7 +241,7 @@
 <script>
   window.KRK_UI = {"all_languages": "Toutes les langues", "back_to_top": "Haut de page", "chapter_n": "Chapitre {i} sur {n}", "chapters": "Chapitres", "close": "Fermer", "copied": "Lien copi\u00e9", "copy_link": "Copier le lien de cette section", "font_larger": "Texte plus grand", "font_smaller": "Texte plus petit", "home": "Accueil", "language": "Langue", "menu": "Menu", "min_read": "{n} min de lecture", "next": "Suivant", "on_this_page": "Sur cette page", "pages": "Pages", "palette_empty": "Aucun titre correspondant", "palette_fulltext": "Recherche plein texte : \u00ab {q} \u00bb", "palette_hint": "\u2191\u2193 naviguer \u00b7 Entr\u00e9e ouvrir \u00b7 \u00c9chap fermer", "palette_placeholder": "Aller \u00e0 une page ou une section\u2026", "prev": "Pr\u00e9c\u00e9dent", "search": "Rechercher", "search_error": "Erreur de chargement de l\u2019index. Rechargez la page pour r\u00e9essayer.", "search_placeholder": "Rechercher dans la doc", "sections": "Sections", "start": "Commencer la lecture", "style": "Changer de style visuel", "tagline": "Le guide complet pour rendre claviers et coloris de touches dans Blender.", "theme": "Basculer clair / sombre", "zoom_hint": "Cliquer pour agrandir"};
   window.KRK_SEARCH_URL = "search.html";
-  window.KRK_INDEX_URL = "searchindex.js?v=908c50a187";
+  window.KRK_INDEX_URL = "searchindex.js?v=ef595fc0ac";
   window.KRK_DOC_ORDER = [["gettingstarted", "Vue d\u0027ensemble"], ["interface", "Vue d\u0027ensemble"], ["krkpanel", "Vue d\u0027ensemble"], ["assetbrowser", "Vue d\u0027ensemble"], ["uveditor", "Vue d\u0027ensemble"], ["materials", "Vue d\u0027ensemble"], ["outliner", "Vue d\u0027ensemble"], ["properties", "Vue d\u0027ensemble"], ["colourman", "Vue d\u0027ensemble"], ["capsmat", "Mat\u00e9riaux"], ["leg_inkscape", "Cr\u00e9ation de l\u00e9gendes"], ["leg_illustrator", "Cr\u00e9ation de l\u00e9gendes"], ["leg_designer", "Cr\u00e9ation de l\u00e9gendes"], ["deskmat", "Accessoires"], ["deskmat_custom", "Accessoires"], ["cables", "Accessoires"], ["mouse", "Accessoires"], ["workflow1", "Tutoriels"], ["workflow2", "Tutoriels"], ["switchesstabs", "Tutoriels"], ["board_custom", "Tutoriels"], ["kle2krk", "Tutoriels"], ["optimization", "Informations compl\u00e9mentaires"], ["polyhaven", "Informations compl\u00e9mentaires"], ["krk2max", "Informations compl\u00e9mentaires"], ["krk2c4d", "Informations compl\u00e9mentaires"], ["troubleshooting", "R\u00e9f\u00e9rence"], ["recipes", "R\u00e9f\u00e9rence"], ["profiles", "R\u00e9f\u00e9rence"], ["boards", "R\u00e9f\u00e9rence"], ["releases", "R\u00e9f\u00e9rence"], ["rci", "Ressources"]];
 </script>
 <footer class="footer">

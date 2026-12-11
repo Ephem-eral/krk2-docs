@@ -179,16 +179,18 @@
 <h1>Farbmanagement<a class="headerlink" href="#farbmanagement" title="Link to this heading">#</a></h1>
 <img width="2000" height="1500" loading="lazy" decoding="async" alt="Farbmanagement" src="../_images/AGX_F2sRGB.jpg.webp" />
 <p>Das Farbmanagement in Blender arbeitet im linearen Farbraum mit der Ansichts-Transformation AGX (bzw. Filmic vor 4.0). Diese Ansichts-Transformationen decken zwar einen großen Dynamikbereich ab, führen jedoch dazu, dass Ihre gewählten Farben ohne Nachbearbeitung „ausgewaschen“ oder kontrastarm erscheinen.</p>
-<img width="669" height="839" loading="lazy" decoding="async" alt="Farbmanagement" src="../_images/ColourManagement.jpg.webp" />
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>Dieser Workflow geht davon aus, dass Sie eine Nachbearbeitung durchführen, um die Farben in ein naturgetreueres Ergebnis zu überführen. Da dies nicht viele Nutzer tun (insbesondere neue Anwender), ist KRK (ab KRK211) auf Filmic mit Medium High Contrast eingestellt und durchläuft anschließend in der Nachbearbeitung (dem Compositor) eine Konvertierung von Filmic nach sRGB, um ein eher erwartetes Ergebnis zu erzielen.</p>
-<img width="2000" height="804" loading="lazy" decoding="async" alt="Farbmanagement" src="../_images/Compositor_Filmic2sRGB.jpg.webp" />
+<p>Ab KRK213, das auf Blender 4.2 umstellt, verwendet KRK Khronos PBR Neutral als Ansichts-Transformation, mit Look auf None. Diese Ansichts-Transformation wurde in Blender 4.2 für Produkt-Renderings eingeführt: Sie hält Grundfarben nah an den gewählten Werten und komprimiert nur sehr helle Lichter, sodass Ihre Farben ohne zusätzlichen Konvertierungsschritt wie erwartet erscheinen.</p>
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>Die 3D-Viewports sind so eingestellt, dass das, was Sie sehen, den Compositor-Prozess durchläuft. Wenn Sie einen neuen 3D-Viewport erstellen, denken Sie daran, das Compositing auf „Always“ zu stellen, damit die Farbe korrekt wiedergegeben wird.</p>
+<p>Deshalb konvertiert der Compositor keine Farben mehr. Er gibt das Rendering direkt weiter und enthält nur noch die optionalen Entrauschungs-Nodes, die Sie mit der Taste M aktivieren können.</p>
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>Ältere Dateien wie KRK211 verwenden stattdessen Filmic mit Medium High Contrast und konvertieren im Compositor von Filmic nach sRGB. Stellen Sie in diesen Dateien den Compositor jedes 3D-Viewports auf „Always“, damit die Farbe korrekt wiedergegeben wird.</p>
 <img width="574" height="491" loading="lazy" decoding="async" alt="Farbmanagement" src="../_images/ViewportComp.jpg.webp" />
 <div class="line-block">
 <div class="line"><br /></div>
@@ -239,7 +241,7 @@
 <script>
   window.KRK_UI = {"all_languages": "Alle Sprachen", "back_to_top": "Nach oben", "chapter_n": "Kapitel {i} von {n}", "chapters": "Kapitel", "close": "Schlie\u00dfen", "copied": "Link kopiert", "copy_link": "Link zu diesem Abschnitt kopieren", "font_larger": "Gr\u00f6\u00dfere Schrift", "font_smaller": "Kleinere Schrift", "home": "Startseite", "language": "Sprache", "menu": "Men\u00fc", "min_read": "{n} Min. Lesezeit", "next": "Weiter", "on_this_page": "Auf dieser Seite", "pages": "Seiten", "palette_empty": "Keine passenden Titel", "palette_fulltext": "Volltextsuche nach \u201e{q}\u201c", "palette_hint": "\u2191\u2193 w\u00e4hlen \u00b7 Enter \u00f6ffnen \u00b7 Esc schlie\u00dfen", "palette_placeholder": "Zu Seite oder Abschnitt springen\u2026", "prev": "Zur\u00fcck", "search": "Suche", "search_error": "Fehler beim Laden des Suchindex. Laden Sie die Seite neu und versuchen Sie es erneut.", "search_placeholder": "Dokumentation durchsuchen", "sections": "Abschnitte", "start": "Jetzt lesen", "style": "Darstellungsstil wechseln", "tagline": "Der vollst\u00e4ndige Leitfaden zum Rendern von Tastaturen und Keycap-Farbschemata in Blender.", "theme": "Hell / Dunkel umschalten", "zoom_hint": "Zum Vergr\u00f6\u00dfern klicken"};
   window.KRK_SEARCH_URL = "search.html";
-  window.KRK_INDEX_URL = "searchindex.js?v=499eeccb3d";
+  window.KRK_INDEX_URL = "searchindex.js?v=f6118fc824";
   window.KRK_DOC_ORDER = [["gettingstarted", "\u00dcbersicht"], ["interface", "\u00dcbersicht"], ["krkpanel", "\u00dcbersicht"], ["assetbrowser", "\u00dcbersicht"], ["uveditor", "\u00dcbersicht"], ["materials", "\u00dcbersicht"], ["outliner", "\u00dcbersicht"], ["properties", "\u00dcbersicht"], ["colourman", "\u00dcbersicht"], ["capsmat", "Materialien"], ["leg_inkscape", "Beschriftungen erstellen"], ["leg_illustrator", "Beschriftungen erstellen"], ["leg_designer", "Beschriftungen erstellen"], ["deskmat", "Zubeh\u00f6r"], ["deskmat_custom", "Zubeh\u00f6r"], ["cables", "Zubeh\u00f6r"], ["mouse", "Zubeh\u00f6r"], ["workflow1", "Tutorials"], ["workflow2", "Tutorials"], ["switchesstabs", "Tutorials"], ["board_custom", "Tutorials"], ["kle2krk", "Tutorials"], ["optimization", "Weitere Informationen"], ["polyhaven", "Weitere Informationen"], ["krk2max", "Weitere Informationen"], ["krk2c4d", "Weitere Informationen"], ["troubleshooting", "Referenz"], ["recipes", "Referenz"], ["profiles", "Referenz"], ["boards", "Referenz"], ["releases", "Referenz"], ["rci", "Ressourcen"]];
 </script>
 <footer class="footer">
